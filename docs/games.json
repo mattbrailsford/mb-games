@@ -1,0 +1,9 @@
+[
+  {
+    "title": "Acorn Assault",
+    "genre": "Physics puzzle",
+    "description": "Pull, aim and launch your acorns to topple timber towers and outsmart mischievous mushrooms across six woodland levels.",
+    "path": "games/acorn-assault/",
+    "cover": "games/acorn-assault/cover.png"
+  }
+]
