@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1925">
+<meta name="description" content="Sort colourful compounds in a glass test tube puzzle.">
+<title>Liquid Lab · MB Games</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<a class="back" href="../../" aria-label="Back to MB Games"><span aria-hidden="true">‹</span> MB Games</a>
+<div class="logo"><span class="lab-mark" aria-hidden="true"><i></i><i></i><i></i></span> Liquid<span>Lab</span></div>
+<div class="head-tools"><button id="sound" class="icon" aria-label="Mute sound" title="Mute sound"><span aria-hidden="true">♪</span></button><button id="settings" class="icon" aria-label="Open settings" title="Settings"><span aria-hidden="true">⚙</span></button></div>
+</header>
+<main>
+<div class="lab-heading"><div class="mode-tabs" role="group" aria-label="Game mode"><button id="campaign" class="mode active" aria-pressed="true">Experiments</button><button id="daily" class="mode" aria-pressed="false"><span aria-hidden="true">☀</span> Daily</button></div><button id="levelSelect" class="bare">Choose level <span aria-hidden="true">▦</span></button></div>
+<section class="mission" aria-label="Experiment information">
+<div><p id="eyebrow" class="eyebrow">EXPERIMENT 01 / 30</p><h1 id="levelTitle">First reaction</h1><p id="subtitle" class="subtitle">Separate the compounds into pure samples.</p></div>
+<div class="readouts"><div><span>POURS</span><strong id="moves">0</strong></div><div><span>BEST</span><strong id="best">—</strong></div><div><span>TIME</span><strong id="time">0:00</strong></div></div>
+</section>
+<div class="bench">
+<div class="bench-top"><span class="statusLight"><i></i> <span id="status">Select a test tube</span></span><span id="sampleCount" class="sample-count">0 / 3 pure</span></div>
+<div id="board" class="board" aria-label="Test tubes"></div>
+<div class="rack" aria-hidden="true"></div>
+<div class="bench-bottom"><span id="hintText">Tap a tube, then another to pour.</span><span class="bench-label">SAMPLE RACK</span></div>
+</div>
+<div class="controls" aria-label="Puzzle controls">
+<button id="undo" class="action"><b aria-hidden="true">↶</b><span>Undo</span></button>
+<button id="restart" class="action"><b aria-hidden="true">↻</b><span>Restart</span></button>
+<button id="hint" class="action"><b aria-hidden="true">✦</b><span>Hint</span></button>
+<button id="extra" class="action"><b aria-hidden="true">＋</b><span>Extra tube</span></button>
+</div>
+<div class="progress"><div class="progress-text"><span id="progressLabel">Lab progress</span><b id="progressCount">0 of 30 complete</b></div><div class="progress-track"><i id="progressFill"></i></div></div>
+</main>
+<footer><span>PURE LIQUIDS. CLEAR MIND.</span><button id="help" class="bare">How to play <span aria-hidden="true">?</span></button></footer>
+</div>
+<dialog id="dialog"><div id="dialogContent"></div></dialog>
+<script src="logic.js"></script><script src="levels.js"></script><script src="game.js"></script>
+</body></html>

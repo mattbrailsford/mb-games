@@ -5,5 +5,12 @@
     "description": "Pull, aim and launch your acorns to topple timber towers and outsmart mischievous mushrooms across six woodland levels.",
     "path": "games/acorn-assault/",
     "cover": "games/acorn-assault/cover.png"
+  },
+  {
+    "title": "Liquid Lab",
+    "genre": "Sorting puzzle",
+    "description": "Separate colourful compounds in glass test tubes. Solve 30 experiments, try a daily mixture, and find your way with smart hints.",
+    "path": "games/liquid-lab/",
+    "cover": "games/liquid-lab/cover.png"
   }
 ]
