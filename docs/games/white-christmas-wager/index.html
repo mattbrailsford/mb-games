@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142c40"><title>White Christmas Wager · MB Games</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="arcade">
+<header class="top"><a href="../../" class="back" aria-label="Back to MB Games">‹ <span>Arcade</span></a><div class="brand">WHITE CHRISTMAS <em>WAGER</em></div><div class="tools"><button id="sound" aria-label="Mute sound" title="Sound">♪</button><button id="pause" aria-label="Pause game" title="Pause">Ⅱ</button><button id="fullscreen" aria-label="Full screen" title="Full screen">⛶</button></div></header>
+<div class="hud">
+<div class="stat funds"><span>CHRISTMAS POT</span><strong id="cash">£1,000</strong><div class="meter"><i id="fundBar"></i></div></div>
+<div class="clock"><span>UNTIL MIDNIGHT</span><strong id="time">1:15</strong></div>
+<div class="stat paid"><span>PAYOUT</span><strong id="debt">£0</strong><small><b id="caught">0</b> caught</small></div>
+</div>
+<section id="stage" aria-label="Snow-catching game">
+<canvas id="game" aria-label="Cartoon bookie catching snow in his flat cap on a winter high street"></canvas>
+<div class="wind" id="wind">❄ LIGHT SNOW</div>
+<div id="streak" aria-live="polite"></div>
+<div class="overlay" id="overlay">
+<div class="paper">
+<div class="eyebrow">CHRISTMAS EVE · HIGH STREET</div>
+<h1 id="headline">White Christmas<br><em>Wager</em></h1>
+<p id="message">He's taken the bets. Now the snow's coming down! Catch each flake in his flat cap before it settles, or he'll have to pay out.</p>
+<div class="rules" id="rules"><span><b>£1,000</b> in the pot</span><span><b>75 seconds</b> to midnight</span><span><b>£10+</b> per missed flake</span></div>
+<div id="result" hidden></div>
+<button class="primary" id="start">Catch that snow! <span>→</span></button>
+<p class="help" id="help">Move with ← →, mouse or touch</p>
+<p class="record">PERSONAL BEST <strong id="best">—</strong></p>
+</div>
+</div>
+</section>
+<footer><span>Catch the flakes. Keep the Christmas pot.</span><span>← → / drag to move</span></footer>
+</main>
+<script src="game.js"></script>
+</body></html>

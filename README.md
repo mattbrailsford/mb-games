@@ -5,6 +5,7 @@ A growing arcade of original, browser-based games. No build step or external gam
 - [Play the arcade](https://mattbrailsford.github.io/mb-games/)
 - Acorn Assault — a woodland slingshot physics puzzle with 72 levels and a daily challenge.
 - Liquid Lab — a colourful test-tube sorting puzzle.
+- White Christmas Wager — a festive single-round snow-catching arcade game.
 
 ## GitHub Pages
 

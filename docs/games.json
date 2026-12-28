@@ -12,5 +12,12 @@
     "description": "Separate colourful compounds in glass test tubes. Solve 30 experiments, try a daily mixture, and find your way with smart hints.",
     "path": "games/liquid-lab/",
     "cover": "games/liquid-lab/cover.png"
+  },
+  {
+    "title": "White Christmas Wager",
+    "genre": "Arcade",
+    "description": "Catch falling snowflakes in a cheeky bookie’s flat cap before they hit the pavement. Survive the Christmas Eve blizzard and save his pot.",
+    "path": "games/white-christmas-wager/",
+    "cover": "games/white-christmas-wager/cover.png"
   }
 ]
