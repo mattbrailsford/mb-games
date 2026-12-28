@@ -3,7 +3,7 @@
 A growing arcade of original, browser-based games. No build step or external game engine required.
 
 - [Play the arcade](https://mattbrailsford.github.io/mb-games/)
-- Acorn Assault — a woodland slingshot physics puzzle.
+- Acorn Assault — a woodland slingshot physics puzzle with 72 levels and a daily challenge.
 - Liquid Lab — a colourful test-tube sorting puzzle.
 
 ## GitHub Pages
