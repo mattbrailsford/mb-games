@@ -68,26 +68,21 @@ function choose(i){
  if(!n){if(state[i].length===L.CAP)invalid(i,'That test tube is already full.');else invalid(i,'The top colours must match, unless the destination is empty.');return}
  perform(selected,i,n)
 }
-const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function animatePour(from,to,color,apply){
- const source=button(from),dest=button(to);if(!source||!dest||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!source.animate){apply();return}
- const a=source.getBoundingClientRect(),b=dest.getBoundingClientRect(),glass=source.querySelector('.glass').getBoundingClientRect(),dg=dest.querySelector('.glass').getBoundingClientRect();
- const ghost=source.cloneNode(true);ghost.disabled=false;ghost.className='tube ghost';ghost.removeAttribute('data-index');ghost.style.cssText+=';left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;--tube-width:'+glass.width+'px;--tube-height:'+glass.height+'px';ghost.setAttribute('aria-hidden','true');ghost.tabIndex=-1;document.body.append(ghost);source.classList.add('hidden-pour');
- const dir=b.left>a.left?1:-1,angle=dir*66;
- const dx=b.left+a.width/2-(a.left+a.width/2)-dir*glass.height*.44,dy=b.top-a.top-Math.min(65,glass.height*.35);
- const transform='translate('+dx+'px,'+dy+'px) rotate('+angle+'deg)';
- const first=ghost.animate([{transform:'translate(0,0) rotate(0)'},{transform}],{duration:230,fill:'forwards',easing:'cubic-bezier(.25,.8,.2,1)'});
- let stream;
- try{await first.finished;stream=make('div','stream');stream.style.cssText='left:'+(dg.left+dg.width/2-3)+'px;top:'+(dg.top-39)+'px;height:42px;background:'+color;document.body.append(stream);stream.animate([{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(1)'},{opacity:1,transform:'scaleY(1)'}],{duration:300,fill:'forwards'});sound('pour');await sleep(110);apply();await sleep(160);stream.remove();stream=null;
- const returning=ghost.animate([{transform},{transform:'translate(0,0) rotate(0)'}],{duration:220,fill:'forwards',easing:'ease-out'});await returning.finished}
- catch{apply()}finally{stream?.remove();ghost.remove();button(from)?.classList.remove('hidden-pour')}
+function pourSound(duration){
+ if(!saved.sound)return;try{
+  audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
+  const length=Math.floor(audio.sampleRate*duration/1000),buffer=audio.createBuffer(1,length,audio.sampleRate),data=buffer.getChannelData(0);
+  let previous=0;for(let i=0;i<length;i++){previous=previous*.79+(Math.random()*2-1)*.21;data[i]=previous*(.6+.4*Math.sin(i/audio.sampleRate*2*Math.PI*22))}
+  const player=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),start=audio.currentTime,end=start+duration/1000;
+  player.buffer=buffer;filter.type='bandpass';filter.frequency.value=1300;filter.Q.value=.65;gain.gain.setValueAtTime(.001,start);gain.gain.linearRampToValueAtTime(.15,start+.10);gain.gain.linearRampToValueAtTime(.06,end-.11);gain.gain.exponentialRampToValueAtTime(.001,end);player.connect(filter);filter.connect(gain);gain.connect(audio.destination);player.start(start)
+ }catch{}
 }
 async function perform(from,to,n){
- if(busy)return;busy=true;started=true;hintPair=null;history.push(snapshot());let applied=false;
- const next=L.pour(state,from,to),color=colors[L.top(state[from])].hex;
- selected=null;updateHeader();
- await animatePour(from,to,color,()=>{if(applied)return;applied=true;state=next;moves++;render();button(from)?.classList.add('hidden-pour')});
- if(!applied){state=next;moves++}busy=false;selected=null;render();saveSession();
+ if(busy)return;busy=true;started=true;hintPair=null;history.push(snapshot());
+ const next=L.pour(state,from,to),source=button(from),dest=button(to);
+ selected=null;updateHeader();setStatus('Transferring liquid…','Watch the reagent flow into the receiving test tube.');
+ try{await window.animateLiquidPour({source,dest,sourceItems:state[from],destItems:state[to],amount:n,colors,pattern:saved.patterns,onFlow:pourSound})}catch{}
+ state=next;moves++;busy=false;render();saveSession();
  if(L.solved(state)){finish();return}
  const dead=L.moves(state).length===0;
  if(dead)setStatus('No useful pours remain','Undo a move, restart, or add an extra tube.',true);

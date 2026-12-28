@@ -1,0 +1,28 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+(async () => {
+  const queue = [];
+  let flowEvents=0, frames=0, removed=0, hidden=0;
+  const noop=()=>{};
+  const ctx=new Proxy({}, {get:(_,key)=>key==='createLinearGradient'?()=>({addColorStop:noop}):key==='clearRect'?()=>frames++:noop});
+  const classes={add:()=>hidden++,remove:()=>hidden--,contains:()=>true};
+  const tube=left=>({classList:classes,querySelector:()=>({getBoundingClientRect:()=>({left,top:100,width:65,height:200}),classList:classes})});
+  const document={createElement:()=>({style:{},setAttribute:noop,getContext:()=>ctx,remove:()=>removed++}),body:{append:noop}};
+  const window={innerWidth:700,innerHeight:400,devicePixelRatio:1,matchMedia:()=>({matches:false})};
+  const sandbox=vm.createContext({window,document,Math,setTimeout,clearTimeout,requestAnimationFrame:f=>{queue.push(f);return queue.length},cancelAnimationFrame:noop});
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs/games/liquid-lab/pour.js'),'utf8'),sandbox);
+  const args={source:tube(100),dest:tube(500),sourceItems:[1,0,2,2],destItems:[],amount:2,colors:[{hex:'#f46e9d',symbol:'♥'},{hex:'#36c9e5',symbol:'◆'},{hex:'#f4b54d',symbol:'●'}],pattern:true,onFlow:()=>flowEvents++};
+  const pending=window.animateLiquidPour(args);
+  for(let i=0;i<150&&queue.length;i++)queue.shift()(i*16);
+  await pending;
+  assert.equal(flowEvents,1);
+  assert(frames>50,'Animation should render multiple continuous frames.');
+  assert.equal(removed,1);
+  assert.equal(hidden,0,'Both original tubes should be restored.');
+  window.matchMedia=()=>({matches:true});
+  await window.animateLiquidPour(args);
+  assert.equal(flowEvents,1,'Reduced motion should skip the animation.');
+  console.log('PASS: full pour cycle, flow event, cleanup, and reduced motion.');
+})().catch(err=>{console.error(err);process.exitCode=1});
